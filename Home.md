@@ -1,20 +1,25 @@
-# ALC Agent Ops — Wiki
+# Advantage Leadership Consulting — Agent Fleet
 
-Welcome to the **Advantage Leadership Consulting (ALC) Agent Operations** knowledge base.
+ALC AI agent fleet documentation and operational reference.
 
-This wiki documents the ALC business agent fleet: configuration, capabilities, ICP, and operational plans.
+## Repos
+- [alc-agent-ops](https://github.com/Cybercoon/alc-agent-ops) — Fleet docs, ICP, plans
+- [ai-council](https://github.com/Cybercoon/ai-council) — Governance layer
 
-## Contents
+## Agent Fleet (hosted on AsteroidM — 192.168.4.80)
+| Agent | Role | Status |
+|---|---|---|
+| Orchestrator | Workflow routing and coordination | Active |
+| Converter | CRM, HubSpot, sales conversion | Active |
+| Researcher | Prospect discovery, data analysis | Active |
+| Scout | Market intelligence | Parked |
+| Builder | Dev, tooling, automation | Parked |
+| Infrastructure | Infra, deployment, system health | Active |
 
-| Page | Description |
-|---|---|
-| [Agent Fleet](Agent-Fleet) | Full roster of ALC fleet agents, hosts, LLMs, and roles |
-| [ICP Definition](ICP-Definition) | Ideal Customer Profile for ALC (locked 2026-09-08) |
-| [Phase 0 Summary](Phase-0-Summary) | What was accomplished in Phase 0 |
-| [Phase 1 Plan](Phase-1-Plan) | Phase 1 objectives and infra checklist |
-| [Infra Map](Infra-Map) | Host IPs, containers, ports, AsteroidM hardware |
-
-## Related
-
-- **AI Council of Agents** (governance layer): https://github.com/Cybercoon/ai-council
-- Main repo: https://github.com/Cybercoon/alc-agent-ops
+## Pages
+- [[Agent-Fleet]] — Full agent roster and host map
+- [[ICP-Definition]] — Ideal Customer Profile
+- [[Phase-0-Summary]] — Discovery phase results
+- [[Infra-Map]] — Infrastructure and network map
+- [[Routing-Playbook]] — Work routing and DUAL_ASSIGN patterns
+- [[Lessons-Learned]] — Captured lessons from each build phase
