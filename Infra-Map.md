@@ -39,3 +39,4 @@ Image: `nousresearch/claude-code:latest`
 - Infrastructure keypair: `/opt/data/.ssh/id_ed25519_architect`
 - Authorized on: `ironman@192.168.4.80`, `ironman@192.168.4.84`
 - X-Mansion batman-host: via A2A/curl only (not SSH)
+

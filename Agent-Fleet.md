@@ -30,3 +30,4 @@ Host: 192.168.4.80 | GPU: RTX 3060 Ti (8GB) + RTX A2000 (6GB) = 14GB VRAM | RAM:
 | I-4 | Mem0 persistent memory (Option C) | Phase 1 required |
 | I-5 | GitHub repo | ✅ Complete |
 | I-6 | Wiki seed | ✅ Complete |
+

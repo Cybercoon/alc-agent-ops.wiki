@@ -22,3 +22,4 @@ Phase 0 established the foundational infrastructure for the ALC / Advantage Lead
 
 ### Phase Gate
 Phase 0 → Phase 1 gate: bounded discovery complete; Phase 0 gate open pending Adam go/no-go.
+

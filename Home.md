@@ -1,25 +1,24 @@
 # Advantage Leadership Consulting — Agent Fleet
 
-ALC AI agent fleet documentation and operational reference.
+ALC AI agent fleet documentation.
 
 ## Repos
-- [alc-agent-ops](https://github.com/Cybercoon/alc-agent-ops) — Fleet docs, ICP, plans
+- [alc-agent-ops](https://github.com/Cybercoon/alc-agent-ops) — Fleet docs
 - [ai-council](https://github.com/Cybercoon/ai-council) — Governance layer
 
-## Agent Fleet (hosted on AsteroidM — 192.168.4.80)
+## Agent Fleet (AsteroidM — 192.168.4.80)
 | Agent | Role | Status |
 |---|---|---|
-| Orchestrator | Workflow routing and coordination | Active |
-| Converter | CRM, HubSpot, sales conversion | Active |
-| Researcher | Prospect discovery, data analysis | Active |
+| Orchestrator | Workflow routing | Active |
+| Converter | CRM, sales conversion | Active |
+| Researcher | Prospect discovery | Active |
 | Scout | Market intelligence | Parked |
-| Builder | Dev, tooling, automation | Parked |
-| Infrastructure | Infra, deployment, system health | Active |
+| Builder | Dev, tooling | Parked |
+| Infrastructure | Infra, system health | Active |
 
 ## Pages
-- [[Agent-Fleet]] — Full agent roster and host map
+- [[Agent-Fleet]] — Full roster
 - [[ICP-Definition]] — Ideal Customer Profile
-- [[Phase-0-Summary]] — Discovery phase results
-- [[Infra-Map]] — Infrastructure and network map
-- [[Routing-Playbook]] — Work routing and DUAL_ASSIGN patterns
-- [[Lessons-Learned]] — Captured lessons from each build phase
+- [[Phase-0-Summary]] — Discovery results
+- [[Phase-1-Plan]] — Deployment plan
+- [[Infra-Map]] — Infrastructure
