@@ -1,38 +1,91 @@
-# ALC ICP Definition — Locked 2026-09-08
+# ICP Definition — Advantage Leadership Consulting (ALC)
 
-## Ideal Customer Profile (ICP)
+**Last updated:** 2026-09-12
+**Geography:** Within 1 hour driving radius of Omaha, Nebraska
 
-**Business:** ALC Consulting / Advantage Leadership Consulting \(ALC\)
+---
 
-### Primary ICP: Military-to-Civilian Transition
+## Segment A — Digital Presence
 
-**Who:**
-- Separating or recently separated military officers (O3–O6) and senior NCOs (E7–E9)
-- 1–3 years from transition or within 2 years post-separation
-- Target sectors: defense contracting, government consulting, corporate leadership
+**Target:** Small businesses operating without a meaningful digital presence.
 
-**Pain Points:**
-- Translating military experience to civilian resume/interview language
-- Navigating federal hiring processes (USAJobs, clearance leverage)
-- No civilian professional network
-- Benefits navigation (GI Bill, VA, TSP rollover)
+| Field | Value |
+|---|---|
+| **Employee count** | <10 employees |
+| **Digital presence** | Little to none (no website, minimal social media) |
+| **Geography** | Within 1 hour of Omaha, NE |
+| **ALC offer** | Digital presence build-out |
+| **Pain point** | Invisible online — losing business to competitors who are findable |
 
-**Decision Criteria:**
-- Trust: referred by peer or former colleague
-- Credibility: consultant has military background
-- ROI: clear path to role + compensation outcome
+**Good fit signals:**
+- No website or placeholder/broken site
+- No Google Business listing
+- No active social media
+- Owner is primary operator with no dedicated marketing
 
-### Secondary ICP: Small Business / Consulting Firms
-- 5–50 person firms needing AI workflow automation
-- Decision maker is owner or COO
-- Pain: manual processes eating billable hours
+**Bad fit signals:**
+- Has an in-house marketing team
+- Already working with a digital agency
+- >10 employees
 
-## Prospect Schema Fields
-- `name`, `rank_or_title`, `branch`, `mos_or_afe`, `separation_date`
-- `target_sector`, `clearance_level`, `location`, `linkedin_url`
-- `source`, `icp_score`, `last_contact`, `stage`
+---
 
-## ML_FEATURES Spec
-*(Placeholder — to be defined with Researcher in Phase 2)*
-- Features: days_to_separation, clearance_level_numeric, sector_match_score, network_gap_score
-- Target: icp_score (0–100)
+## Segment B — Cybersecurity Assessment + Retainer
+
+**Target:** Established small-to-mid businesses with real cybersecurity exposure but no IT executive or CISO.
+
+| Field | Value |
+|---|---|
+| **Employee count** | 10–200 employees |
+| **Industry** | No restriction |
+| **Geography** | Within 1 hour of Omaha, NE |
+| **ALC offer** | Cybersecurity assessment + ongoing retainer |
+| **Pain point** | Real cyber risk with no dedicated security leadership |
+
+**Good fit signals:**
+- 10–200 employees
+- Handles customer data, financial records, or sensitive operations
+- No IT director or CISO on staff
+- No current cybersecurity program or vendor relationship
+
+**Bad fit signals:**
+- Has a dedicated IT executive or CISO
+- >200 employees
+- <10 employees
+
+---
+
+## Contact Requirements
+
+Every prospect record must include:
+- **Company name** and verified address
+- **Contact name** — decision-maker (owner, CEO, COO, or equivalent)
+- **Title**
+- **Phone number**
+- **Email address**
+
+---
+
+## ML Feature Schema
+
+| Field | Description |
+|---|---|
+| `segment` | A or B |
+| `employee_count` | Verified or estimated headcount |
+| `digital_presence_score` | 1–10 (1=none, 10=strong) |
+| `geo_distance_omaha_miles` | Driving distance from Omaha city center |
+| `industry` | Industry category |
+| `founding_year` | Year established (if known) |
+| `has_website` | true/false |
+| `has_it_exec` | true/false |
+| `fit_score` | 1–10 composite ICP score |
+| `recommendation` | pursue / hold / disqualify |
+
+---
+
+## Out of Scope
+
+- Companies outside 1-hour Omaha radius
+- Companies with >200 employees
+- Companies with dedicated IT/security leadership
+- Any personal or non-business contacts

@@ -1,41 +1,44 @@
-# Infra Map
+# Infrastructure Map — ALC Agent Fleet
 
-## Hosts
+## Production Fleet — AsteroidM (192.168.4.80)
 
-| Host | IP | Role | OS |
-|---|---|---|---|
-| X-Mansion | 192.168.4.65 | Primary agent host | Ubuntu / Docker |
-| Danger Room | 192.168.4.80 | GPU inference (ironman) | Ubuntu / Ollama |
-| Danger Room | 192.168.4.84 | CPU inference (batman) | Ubuntu / Ollama |
-| MSI Laptop | 192.168.4.x | Dev / fallback | Windows 11 |
+Host: AsteroidM | Owner: ironman (batman equivalent)
+GPU: NVIDIA RTX 3060 Ti — 14GB VRAM
+RAM: 30GB | Ollama: 0.33.1
 
-## X-Mansion Containers (alc-hermes-x-mansion stack)
+**Future production agents (to be deployed — not yet live):**
 
-| Container | Functional Name | A2A Port | MCP Port | LLM Provider |
-|---|---|---|---|---|
-| hermes-orchestrator | Orchestrator | 18701 | 18711 | anthropic (Claude Sonnet 4.6) |
-| hermes-converter | Converter | 18702 | 18712 | openai (GPT-Astra) |
-| hermes-researcher | Researcher | 18703 | 18713 | xai-oauth (Grok) |
-| hermes-infrastructure | Infrastructure | 18704 | 18714 | anthropic (Claude Sonnet 4.6) |
+| Agent | Functional Role | Port |
+|---|---|---|
+| Orchestrator | Workflow routing and coordination | 18801 |
+| Converter | CRM, HubSpot, sales conversion | 18802 |
+| Researcher | Prospect discovery, data analysis | 18803 |
+| Scout | Market intelligence | 18804 |
+| Builder | Dev, tooling, automation | 18805 |
+| Infrastructure | Infra, deployment, system health | 18806 |
 
-Compose file: `/home/batman/hermes-six-agent/deploy/x-mansion/compose.yaml`
-Stack name: `alc-hermes-x-mansion`
-Image: `nousresearch/claude-code:latest`
+**Ollama models available:**
+- qwen3:14b, qwen3:8b, qwen2.5:14b, llama3.1:8b, mistral:7b, llava:13b, gpt-oss:20b
 
-## Shared Filesystem
-- Mount: `/opt/data/shared/` (all X-Mansion containers)
-- Heartbeat check: `/opt/data/shared/heartbeat.txt`
+---
 
-## Mem0
-- Host: `http://192.168.4.65:8765`
-- Namespaces: `council`, `alc-fleet`
-- Status: 401 issue pending (I-3)
+## Development / Backup — X-Mansion (jasmine / .65)
 
-## Danger Room Hardware
-- **192.168.4.80 (ironman)** — RTX 3060 Ti (8GB) + RTX A2000 (6GB) = 14GB VRAM | 30GB RAM | Ollama v0.33.1
-- **192.168.4.84 (batman)** — CPU inference | Ollama
+Host: X-Mansion | Current active fleet (dev + backup)
 
-## SSH Access
-- Infrastructure keypair: `/opt/data/.ssh/id_ed25519_architect`
-- Authorized on: `ironman@192.168.4.80`, `ironman@192.168.4.84`
-- X-Mansion batman-host: via A2A/curl only (not SSH)
+| Container | Agent | Port |
+|---|---|---|
+| hermes-px | Professor X (Orchestrator) | 9900 |
+| hermes-wolverine | Wolverine (Researcher/Scout) | 9900 |
+| hermes-beast | Beast (Converter) | 9900 |
+| hermes-architect | Architect (Infrastructure) | 9900 |
+
+Shared volume: /opt/shared (mounted in all containers)
+
+---
+
+## Network
+
+- X-Mansion → AsteroidM: A2A over LAN (192.168.4.x subnet)
+- A2A bearer token: fleet-internal only
+- AsteroidM Ollama API: http://192.168.4.80:11434
